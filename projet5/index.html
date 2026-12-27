@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face à face — Pierre Feuille Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="brand"><span class="logo" aria-hidden="true">✦</span> Face à face</div>
+    <header class="hero"><p class="eyebrow">Jeu de réflexes</p><h1>Pierre, feuille, ciseaux</h1><p>Affronte l’ordinateur et vise les 5 points.</p></header>
+    <section class="scoreboard" aria-label="Scores">
+      <div class="score"><strong id="player-score">0</strong><span>Toi</span></div>
+      <div class="score"><strong id="draw-score">0</strong><span>Égalités</span></div>
+      <div class="score"><strong id="computer-score">0</strong><span>Ordinateur</span></div>
+    </section>
+    <section class="game" aria-labelledby="play-title">
+      <h2 id="play-title">Choisis ton geste</h2><p class="muted">Clique sur une option pour jouer une manche.</p>
+      <div class="choices">
+        <button class="choice" data-choice="pierre"><span class="emoji" aria-hidden="true">✊</span>Pierre</button>
+        <button class="choice" data-choice="feuille"><span class="emoji" aria-hidden="true">✋</span>Feuille</button>
+        <button class="choice" data-choice="ciseaux"><span class="emoji" aria-hidden="true">✌️</span>Ciseaux</button>
+      </div>
+      <div class="faceoff" id="faceoff" aria-label="Choix des joueurs">
+        <div class="fighter"><span class="fighter-hand" id="player-hand" aria-hidden="true">❔</span><strong>Toi</strong><small id="player-label">En attente</small></div>
+        <span class="versus-badge" aria-hidden="true">VS</span>
+        <div class="fighter"><span class="fighter-hand" id="computer-icon" aria-hidden="true">❔</span><strong>Ordinateur</strong><small id="computer-label">En attente</small></div>
+      </div>
+      <div class="outcome" id="outcome" role="status" aria-live="polite"><strong id="result">À toi de jouer</strong><p id="versus">Pierre bat ciseaux, ciseaux bat feuille, feuille bat pierre.</p></div>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-head"><h2 id="history-title">Historique</h2><button class="reset" id="reset" type="button">Réinitialiser</button></div>
+      <p class="empty" id="empty">Aucune manche jouée.</p><ol id="rounds"></ol>
+    </section>
+  </main>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

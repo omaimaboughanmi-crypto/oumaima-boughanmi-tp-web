@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Une liste de tâches personnelle avec sauvegarde dans le navigateur.">
+  <title>Focus List — Gestion des tâches</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Résumé de la liste">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 16l5 5L25 9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Focus List</span></div>
+      <div class="sidebar-content">
+        <p class="side-label">Espace personnel</p>
+        <div class="side-title">Ma liste</div>
+        <div class="summary">
+          <p class="side-label">Progression</p>
+          <div class="progress-heading"><strong id="percent">0 %</strong><span>terminé</span></div>
+          <progress id="progress" max="100" value="0" aria-label="Progression des tâches"></progress>
+          <p class="summary-text" id="summary-text">0 tâche terminée</p>
+        </div>
+      </div>
+      <p class="side-footer">Sauvegarde locale dans ce navigateur</p>
+    </aside>
+    <main id="contenu" class="main">
+      <div class="content">
+        <header class="page-header">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Mon espace</p>
+          <h1>TO-DO List</h1>
+          <p class="intro">Organise ta journée et avance à ton rythme.</p>
+          <p class="date" id="today"></p>
+        </header>
+        <p class="message" id="storage-warning" role="status" hidden>La sauvegarde locale est indisponible. Les changements resteront visibles pendant cette session.</p>
+        <section class="composer" aria-labelledby="add-title">
+          <h2 id="add-title">Ajouter une tâche</h2>
+          <form id="add-form" class="add-form" novalidate>
+            <label class="sr-only" for="task-input">Nouvelle tâche</label>
+            <input id="task-input" name="task" type="text" maxlength="160" placeholder="Ex. Préparer mon exposé" autocomplete="off" required>
+            <button class="primary" type="submit"><span aria-hidden="true">＋</span> Ajouter</button>
+          </form>
+          <p id="form-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="list-section" aria-labelledby="list-title">
+          <div class="list-heading"><h2 id="list-title">Mes tâches</h2><span class="remaining" id="remaining">0 restante</span></div>
+          <div class="filters" role="group" aria-label="Filtrer les tâches">
+            <button type="button" data-filter="all" aria-pressed="true">Toutes</button>
+            <button type="button" data-filter="active" aria-pressed="false">Actives</button>
+            <button type="button" data-filter="done" aria-pressed="false">Terminées</button>
+          </div>
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty" class="empty" hidden>Aucune tâche à afficher.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <template id="task-template">
+    <li class="task">
+      <div class="task-view">
+        <label class="check-label"><input class="check" type="checkbox"><span class="task-text"></span></label>
+        <div class="task-actions">
+          <button type="button" class="icon-button edit" aria-label="Modifier la tâche" title="Modifier"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4l12-12-4-4L4 16v4zM13 7l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="icon-button delete" aria-label="Supprimer la tâche" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7M14 10v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <form class="edit-form" hidden>
+        <label class="sr-only">Modifier le texte de la tâche</label>
+        <input class="edit-input" type="text" maxlength="160" required>
+        <button class="primary save" type="submit">Enregistrer</button>
+        <button class="cancel" type="button">Annuler</button>
+      </form>
+    </li>
+  </template>
+</body>
+</html>

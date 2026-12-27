@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convertissez des longueurs, masses, températures et devises en quelques clics.">
+  <title>Converti — Convertisseur d’unités</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">⇄</span> Converti</div>
+      <span class="badge"><span aria-hidden="true"></span> Conversion instantanée</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Outil de conversion</p>
+          <h1>Convertisseur <em>d’unités.</em></h1>
+          <p>Longueurs, masses, températures et devises réunies dans un seul espace.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <span class="art-unit unit-a">m</span><span class="art-arrow">⇄</span><span class="art-unit unit-b">km</span>
+        </div>
+      </div>
+    </section>
+    <section class="shell workspace" aria-labelledby="panel-title">
+      <div class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">Paramètres</p><h2 id="panel-title">Votre conversion</h2></div><span class="step">01</span></div>
+        <div class="fields">
+          <div><label for="category">Catégorie</label><select id="category">
+            <option value="length">Longueur</option>
+            <option value="mass">Masse</option>
+            <option value="temperature">Température</option>
+            <option value="currency">Devises</option>
+          </select></div>
+          <div><label for="value">Valeur à convertir</label><input id="value" type="number" step="any" value="1" inputmode="decimal"></div>
+        </div>
+        <div class="units">
+          <div><label for="from">Unité de départ</label><select id="from"></select></div>
+          <button id="swap" type="button" aria-label="Inverser les unités" title="Inverser les unités">⇄</button>
+          <div><label for="to">Unité d’arrivée</label><select id="to"></select></div>
+        </div>
+        <p id="rate-note" class="rate-note" hidden>Taux fixes de démonstration en TND. Ils ne sont pas actualisés en direct.</p>
+      </div>
+      <div class="result" role="status" aria-live="polite">
+        <div><p class="eyebrow">Résultat</p><output id="result" for="value from to category">—</output><p id="detail"></p></div>
+        <span class="result-mark" aria-hidden="true">=</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
